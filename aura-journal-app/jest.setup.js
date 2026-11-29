@@ -41,4 +41,5 @@ jest.mock('@gorhom/bottom-sheet', () => {
 });
 
 // Silence the warning: Animated: `useNativeDriver` is not supported
-jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
+// (React Native 0.81 moved it from Libraries/Animated to src/private/animated.)
+jest.mock('react-native/src/private/animated/NativeAnimatedHelper');
