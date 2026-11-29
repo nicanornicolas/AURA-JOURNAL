@@ -19,7 +19,10 @@ Deploying the stack (homelab now, Truehost later) is in [docs/DEPLOYMENT.md](doc
 git clone https://github.com/nicanornicolas/AURA-JOURNAL.git
 cd AURA-JOURNAL/backend
 
-# uv: https://docs.astral.sh/uv/  (curl -LsSf https://astral.sh/uv/install.sh | sh)
+# uv (https://docs.astral.sh/uv/):
+#   Fedora (homelab):  sudo dnf install -y uv
+#   anything else:     curl -LsSf https://astral.sh/uv/install.sh | sh
+uv python install 3.12       # Fedora's uv won't download Python on its own; this does it once
 uv venv --python 3.12
 uv pip install fastapi "uvicorn[standard]" pydantic pydantic-settings sqlalchemy \
   psycopg2-binary pymongo httpx pyyaml loguru pytest pytest-mock pyairtable ruff \
@@ -115,9 +118,15 @@ If it fails, see [Troubleshooting](#troubleshooting).
 
 ## Level 3: phone check (Android)
 
-1. Phone on the **NIKOS-HOMELAB** Wi-Fi (the server sits behind the Tenda's NAT).
-2. In `aura-journal-app/.env`: `EXPO_PUBLIC_API_URL=http://192.168.0.10:8001`
-3. `cd aura-journal-app && npm install && npx expo start`, then scan the QR code with Expo Go.
+Steps 2 and 3 run on the **laptop** (it serves the app to the phone); only step 5 runs on
+the server.
+
+1. Phone on the **NIKOS-HOMELAB** Wi-Fi (the server sits behind the Tenda's NAT), with
+   **Expo Go** installed from the Play Store.
+2. On the laptop (Node.js 20+), in the repo:
+   `cd aura-journal-app && echo "EXPO_PUBLIC_API_URL=http://192.168.0.10:8001" > .env`
+3. Still on the laptop: `npm install && npx expo start -c`, then scan the QR code with Expo Go.
+   If it won't load, use `npx expo start -c --tunnel`.
 4. Write an entry such as "Nimechoka sana leo". You should see an analysis card with a
    sentiment and topics such as `drained`.
 5. On the server, confirm it was stored:
