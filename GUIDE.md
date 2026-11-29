@@ -118,9 +118,15 @@ If it fails, see [Troubleshooting](#troubleshooting).
 
 ## Level 3: phone check (Android)
 
-1. Phone on the **NIKOS-HOMELAB** Wi-Fi (the server sits behind the Tenda's NAT).
-2. In `aura-journal-app/.env`: `EXPO_PUBLIC_API_URL=http://192.168.0.10:8001`
-3. `cd aura-journal-app && npm install && npx expo start`, then scan the QR code with Expo Go.
+Steps 2 and 3 run on the **laptop** (it serves the app to the phone); only step 5 runs on
+the server.
+
+1. Phone on the **NIKOS-HOMELAB** Wi-Fi (the server sits behind the Tenda's NAT), with
+   **Expo Go** installed from the Play Store.
+2. On the laptop (Node.js 20+), in the repo:
+   `cd aura-journal-app && echo "EXPO_PUBLIC_API_URL=http://192.168.0.10:8001" > .env`
+3. Still on the laptop: `npm install && npx expo start -c`, then scan the QR code with Expo Go.
+   If it won't load, use `npx expo start -c --tunnel`.
 4. Write an entry such as "Nimechoka sana leo". You should see an analysis card with a
    sentiment and topics such as `drained`.
 5. On the server, confirm it was stored:
