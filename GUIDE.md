@@ -19,8 +19,10 @@ Deploying the stack (homelab now, Truehost later) is in [docs/DEPLOYMENT.md](doc
 git clone https://github.com/nicanornicolas/AURA-JOURNAL.git
 cd AURA-JOURNAL/backend
 
-# uv: https://docs.astral.sh/uv/  (curl -LsSf https://astral.sh/uv/install.sh | sh)
-uv venv --python 3.12
+# uv (https://docs.astral.sh/uv/):
+#   Fedora (homelab):  sudo dnf install -y uv
+#   anything else:     curl -LsSf https://astral.sh/uv/install.sh | sh
+uv venv --python 3.12        # downloads Python 3.12 if the system has another version
 uv pip install fastapi "uvicorn[standard]" pydantic pydantic-settings sqlalchemy \
   psycopg2-binary pymongo httpx pyyaml loguru pytest pytest-mock pyairtable ruff \
   "passlib[bcrypt]" "python-jose[cryptography]" "pydantic[email]" pytest-asyncio
